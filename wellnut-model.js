@@ -1,7 +1,8 @@
 /* A procedural, reference-inspired mesh; no external libraries or network required. */
 (()=>{
- const canvas=document.querySelector('#wellnut-model');if(!canvas)return;
- const ctx=canvas.getContext('2d'),faces=[];
+ const canvas=document.querySelector('#wellnut-teleport-model, #wellnut-model');if(!canvas)return;
+ const visor=canvas.closest('.wellnut-visor');
+ const ctx=canvas.getContext('2d'),faces=[];if(!ctx)return;
  const add=(a,b,c,color)=>faces.push({p:[a,b,c],color});
  function sphere(center,size,color){
   const point=(i,j)=>{const a=i*Math.PI/24,b=j*Math.PI*2/40;return [center[0]+size[0]*Math.sin(a)*Math.cos(b),center[1]+size[1]*Math.cos(a),center[2]+size[2]*Math.sin(a)*Math.sin(b)]};
@@ -29,22 +30,32 @@
   const a=leaf(i/18),b=leaf((i+1)/18);for(let k=1;k<3;k++){add(a[0],a[k],b[k],[139+k*12,157+k*12,125+k*12]);add(a[0],b[k],b[0],[139+k*12,157+k*12,125+k*12])}
  }
  // The raised shell lip and recessed glass are rendered after the body below.
- const yaw=0,pitch=0;
+ let yaw=0, pitch=0;
  const rotate=p=>{const x=p[0]*Math.cos(yaw)+p[2]*Math.sin(yaw),z=-p[0]*Math.sin(yaw)+p[2]*Math.cos(yaw);return [x,p[1]*Math.cos(pitch)-z*Math.sin(pitch),p[1]*Math.sin(pitch)+z*Math.cos(pitch)]};
  function draw(){
-  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+  const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+  const dpr=Math.min(devicePixelRatio||1,2),pw=Math.round(w*dpr),ph=Math.round(h*dpr);
+  if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  if(visor)visor.classList.add('has-mesh');
+  if(!visor){
   const glow=ctx.createRadialGradient(w/2,h*.48,10,w/2,h*.48,w*.5);glow.addColorStop(0,'#d0b5ef22');glow.addColorStop(1,'#d0b5ef00');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
   ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(w/2,h*.86,w*.22,12,0,0,7);ctx.fill();
+  }
   const scale=Math.min(w/3.3,h/3.4);
   faces.map(f=>({...f,p:f.p.map(rotate)})).sort((a,b)=>a.p.reduce((s,p)=>s+p[2],0)-b.p.reduce((s,p)=>s+p[2],0)).forEach(f=>{
    const [a,b,c]=f.p,u=b.map((v,i)=>v-a[i]),v=c.map((n,i)=>n-a[i]),n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],len=Math.hypot(...n)||1;
    const light=.15+.85*Math.abs((n[0]*-.35+n[1]*.75+n[2]*.55)/len);ctx.fillStyle=`rgb(${f.color.map(c=>Math.round(c*light)).join(',')})`;
    ctx.beginPath();f.p.forEach((p,i)=>{const x=w/2+p[0]*scale,y=h*.53-p[1]*scale;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.closePath();ctx.fill();
   });
-  ctx.save();ctx.translate(w/2,h*.53);ctx.scale(scale,-scale);
+  if(Math.cos(yaw)<=.015)return; // The face display is on the front of the shell only.
+  const [fx,fy]=rotate([0,0,.88]);
+  const [ux,uy]=rotate([1,0,0]),[vx,vy]=rotate([0,1,0]);
+  ctx.save();
+  ctx.transform(ux*scale,-uy*scale,vx*scale,-vy*scale,w/2+fx*scale,h*.53-fy*scale);
   // Warm specular highlight on the curved walnut shell.
   let sheen=ctx.createRadialGradient(-.24,.73,0,-.24,.73,.65);sheen.addColorStop(0,'#ffe6d17a');sheen.addColorStop(.45,'#edaa7820');sheen.addColorStop(1,'#edaa7800');
-  ctx.fillStyle=sheen;ctx.beginPath();ctx.ellipse(0,0,1,1.04,0,0,Math.PI*2);ctx.fill();
+  if(!visor){ctx.fillStyle=sheen;ctx.beginPath();ctx.ellipse(0,0,1,1.04,0,0,Math.PI*2);ctx.fill()}
   let rim=ctx.createLinearGradient(0,-.4,0,.72);rim.addColorStop(0,'#3e2118');rim.addColorStop(.4,'#854026');rim.addColorStop(.88,'#bc7855');rim.addColorStop(1,'#ebad88');
   ctx.fillStyle=rim;ctx.beginPath();ctx.roundRect(-.65,-.36,1.3,1.06,.08);ctx.fill();
   ctx.fillStyle='#251914';ctx.fillRect(-.58,-.29,1.16,.92);
@@ -61,4 +72,24 @@
   ctx.restore();
  }
  new ResizeObserver(draw).observe(canvas);draw();
+ if(visor){
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let frame=0;
+  function stop(){cancelAnimationFrame(frame);yaw=0;pitch=0;draw()}
+  reduced.addEventListener('change',stop);
+  visor.addEventListener('wellnut:launch',()=>{
+   stop();
+   if(reduced.matches)return;
+   const start=performance.now();
+   function animate(now){
+    const turn=Math.max(0,Math.min(1,(now-start-1120)/1520));
+    const ease=turn*turn*(3-2*turn);
+    yaw=ease*Math.PI*2;
+    pitch=Math.sin(turn*Math.PI)*.14;
+    draw();
+    if(turn<1)frame=requestAnimationFrame(animate);
+   }
+   frame=requestAnimationFrame(animate);
+  });
+ }
 })();

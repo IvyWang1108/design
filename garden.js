@@ -4,10 +4,34 @@ document.querySelectorAll('[data-year]').forEach(el=>el.textContent=new Date().g
  if (!intro) return;
  const rail = document.querySelector('.rail');
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+ const bubbles = document.createElement('div');
+ bubbles.className = 'ocean-bubbles';
+ bubbles.setAttribute('aria-hidden', 'true');
+ // Vary size, depth, and drift without changing the pattern on each scroll.
+ for (let i = 0; i < 56; i++) {
+   const bubble = document.createElement('span');
+   const near = i % 7 === 0;
+   const size = near ? 17 + (i * 11 % 18) : 3 + (i * 11 % 12);
+   const plume = [13, 35, 65, 86][Math.floor(i / 4) % 4];
+   bubble.style.setProperty('--x', (plume + (i * 43 % 25) - 12) + '%');
+   bubble.style.setProperty('--start', (20 + (i * 37 % 100)) + 'vh');
+   bubble.style.setProperty('--rise', (38 + size * 1.2 + (i * 17 % 29)) + 'vh');
+   bubble.style.setProperty('--drift', ((i * 19 % 75) - 37) + 'px');
+   bubble.style.setProperty('--size', size + 'px');
+   bubble.style.setProperty('--depth', near ? '.78' : String(.26 + (i % 6) * .09));
+   bubble.style.setProperty('--blur', near ? '.25px' : (i % 4) * .22 + 'px');
+   bubble.style.setProperty('--phase', (i * 137.5) + 'deg');
+   bubbles.append(bubble);
+ }
+ document.body.append(bubbles);
  function updateIntro() {
    const rect = intro.getBoundingClientRect();
    const distance = Math.max(0, -rect.top);
    const progress = Math.min(1, distance / Math.max(1, rect.height * .65));
+   const crossing = Math.max(0, Math.min(1, (.88 - rect.bottom / Math.max(1, innerHeight)) / 1.25));
+   const visibility = Math.max(0, Math.min(1, crossing * 5, (1 - crossing) * 4));
+   bubbles.style.setProperty('--bubble-progress', crossing);
+   bubbles.style.setProperty('--bubble-opacity', visibility * .75);
    intro.style.setProperty('--ocean-scroll', motion.matches ? '0px' : distance * .42 + 'px');
    intro.style.setProperty('--copy-scroll', motion.matches ? '0px' : distance + 'px');
    intro.style.setProperty('--copy-opacity', motion.matches ? '1' : String(1 - progress));
