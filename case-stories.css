@@ -17,6 +17,68 @@
 [data-case-story] .story-snapshot strong { display: block; margin-bottom: .25rem; }
 [data-case-story] figcaption { text-wrap: pretty; }
 
+/* Shared reading order; each project gives its strongest evidence a different stage. */
+[data-case-story] .case-hero { container-type: inline-size; padding-bottom: clamp(1.5rem,4vw,3rem); }
+[data-case-story] .story-lead { display: grid; gap: clamp(1rem,3vw,2rem); align-items: center; }
+[data-case-story] .story-opening { min-width: 0; }
+[data-case-story] .story-opening h1 { max-width: 22ch; font-size: clamp(2.15rem,7cqw,4rem); margin-bottom: .65rem; }
+[data-case-story] .story-opening .lede { margin-bottom: .85rem; }
+[data-case-story] .story-opening .story-snapshot { margin: 0; }
+[data-case-story] .case-hero .story-cover { margin: 0; padding: 0; min-width: 0; background: transparent; }
+[data-case-story] .case-hero .story-cover img { display: block; width: 100%; height: auto; max-height: 30rem; object-fit: contain; border-radius: 12px; }
+[data-case-story] .case-hero .story-cover figcaption { margin: .45rem 0 0; padding: 0 !important; color: var(--muted) !important; }
+[data-case-story] .case-hero .facts { margin-top: 1.25rem; }
+.story-links { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: .85rem; font-size: .86rem; font-weight: 650; }
+.story-links a { text-decoration-color: var(--story-accent); }
+.story-proof { margin: clamp(1.1rem,3vw,1.8rem) 0 0; padding: 0; }
+.story-proof :is(dt,strong) { display: block; font-weight: 700; }
+.story-proof dd { margin: .25rem 0 0; }
+.story-proof-note { margin: .35rem 0 0; color: var(--muted); font-size: .8rem; }
+
+/* Accessible Forms — a three-step research brief. */
+.forms-priorities { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap: .75rem; list-style: none; counter-reset: forms-priority; }
+.forms-priorities li { counter-increment: forms-priority; padding-top: .65rem; border-top: 1px solid var(--story-accent); font-size: .9rem; }
+.forms-priorities li::before { content: "0" counter(forms-priority); display: block; font-size: .75rem; color: var(--story-accent); }
+[data-case-story="forms"] .case-hero .story-cover img { max-height: 17rem; }
+
+/* Health Search — a two-path research comparison. */
+.search-pathways { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .75rem; }
+.search-pathways > div { padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 8px; }
+[data-case-story="search"] .case-hero .story-cover { border-block: 1px solid var(--line); padding-block: .7rem; }
+[data-case-story="search"] .case-hero .story-cover img { max-height: 15rem; }
+
+/* Joyful Friction — a result callout, then the prototype and study evidence. */
+.friction-result { display: flex; gap: clamp(.7rem,2vw,1.1rem); align-items: baseline; padding: .7rem 0; border-block: 1px solid var(--line); }
+.friction-result strong { flex: none; font-size: clamp(1.4rem,5cqw,2.6rem); letter-spacing: -.05em; }
+.friction-result p { margin: 0; font-size: .95rem; }
+[data-case-story="friction"] .case-hero .story-cover { background: transparent !important; overflow: visible !important; }
+
+/* LEGO — compact task scorecard before the observed/proposed comparisons. */
+.lego-scorecard { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .45rem; }
+.lego-scorecard > div { display: flex; flex-direction: column-reverse; justify-content: start; border: 1px solid var(--line); border-radius: 8px; padding: .5rem; }
+.lego-scorecard dt { font-size: .76rem; }
+.lego-scorecard dd { margin: 0; font-size: clamp(1.3rem,5cqw,2.3rem); font-weight: 700; }
+.lego-scorecard .lego-priority { border-color: var(--story-accent); background: #a46d1814; }
+[data-case-story="lego"] .case-hero .story-cover img { max-height: 15rem; }
+
+/* Somatic City — a wide exhibit still and a signal-to-response legend. */
+[data-case-story="city"] .case-hero .story-cover img { max-height: 27rem; object-fit: cover; aspect-ratio: 2 / 1; }
+.city-signals { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: 1rem; }
+.city-signals > div { border-inline-start: 2px solid var(--story-accent); padding-inline-start: .8rem; }
+
+/* WellNut — give the character and its progression equal billing. */
+.wellnut-sequence { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; counter-reset: wellnut-stage; }
+.wellnut-sequence li { counter-increment: wellnut-stage; border: 1px solid var(--line); border-radius: 999px; padding: .3rem .65rem; font-size: .78rem; }
+.wellnut-sequence li::before { content: "0" counter(wellnut-stage) " · "; font-weight: 700; }
+[data-case-story="wellnut"] .case-hero .story-cover img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 32% center; }
+
+@container (min-width: 35rem) {
+  [data-case-story="forms"] .story-lead { grid-template-columns: 3fr 2fr; }
+  [data-case-story="friction"] .story-lead { grid-template-columns: 1fr 1.05fr; }
+  [data-case-story="lego"] .story-lead { grid-template-columns: 3fr 1.55fr; }
+  [data-case-story="wellnut"] .story-lead { grid-template-columns: 1fr 1.05fr; }
+}
+
 .case-hero .facts .story-skills { flex-basis: min(100%, 23rem); }
 .reflection-chat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(.6rem, 2vw, 1rem); max-width: 46rem; margin-block-start: 1.25rem; }
 .reflection-chat .reflection-avatar { width: clamp(34px, 6vw, 48px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 2px solid var(--story-accent); }
