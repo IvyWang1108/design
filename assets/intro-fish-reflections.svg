@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <path id="fish" d="M-24 0C-15-9 2-12 14-5l13-8-3 13 3 13-13-8C2 12-15 9-24 0Z"/>
+    <filter id="distant" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="2.3"/></filter>
+    <filter id="near" x="-30%" y="-50%" width="160%" height="200%"><feGaussianBlur stdDeviation="3.1"/></filter>
+  </defs>
+  <g fill="#164e62" opacity=".62" filter="url(#distant)">
+    <use href="#fish" transform="translate(88 45) rotate(-8) scale(.75)"/>
+    <use href="#fish" transform="translate(154 68) rotate(-8) scale(1.08)"/>
+    <use href="#fish" transform="translate(212 43) rotate(-7) scale(.58)"/>
+    <use href="#fish" transform="translate(373 53) rotate(9) scale(.76)"/>
+    <use href="#fish" transform="translate(479 42) rotate(10) scale(.62)"/>
+    <use href="#fish" transform="translate(567 97) rotate(7) scale(1.08)"/>
+  </g>
+  <g fill="#206678" opacity=".68" filter="url(#near)">
+    <use href="#fish" transform="translate(234 111) rotate(-9) scale(1.22)"/>
+    <use href="#fish" transform="translate(423 91) rotate(9) scale(1.26)"/>
+    <use href="#fish" transform="translate(485 122) rotate(8) scale(.86)"/>
+  </g>
+</svg>

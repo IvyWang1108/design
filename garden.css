@@ -27,29 +27,27 @@
 .water-intro::after{background:linear-gradient(180deg,#092d3655,#092d367d 45%,#092d3670)}
 .water-intro .intro-experience{color:#f3f0e5;max-width:52ch}
 .immersive-home .water-intro .intro-glass{max-width:760px;padding:clamp(12px,3vw,32px) clamp(8px,4vw,42px);color:#f1fff9}
-.intro-bubble-swirl{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.intro-bubble-swirl i{position:absolute;top:53%;left:50%;width:var(--size);aspect-ratio:1;border:1px solid #d8fff4a6;border-radius:48% 52% 50% 46%;opacity:0;background:radial-gradient(circle at 30% 24%,#effff2d9,transparent 32%),radial-gradient(circle at 74% 78%,#baffeb70,transparent 27%);box-shadow:inset -1px -2px 4px #70d5ce70,0 0 6px #a8fff34f}
+.intro-light-reveal,.intro-light-reveal::after{position:absolute;inset:0;pointer-events:none}
+.intro-light-reveal{background:radial-gradient(ellipse 65% 92% at 46% -12%,#102f38 0%,#071a25 51%,#020b14 100%);opacity:0}
+.intro-light-reveal::after{content:"";background:conic-gradient(from 139deg at 46% -12%,transparent 0deg,#a6e7e627 10deg,transparent 18deg,#bdebdc56 25deg,transparent 34deg,#9bd7e137 47deg,transparent 61deg,#b1e8e326 71deg,transparent 85deg);mask-image:radial-gradient(ellipse 68% 108% at 46% -12%,#000 0%,#000b 34%,transparent 78%);filter:blur(clamp(8px,1.4vw,22px));opacity:0;transform-origin:46% 0}
 @media(prefers-reduced-motion:no-preference){
-  .intro-bubble-swirl i{animation:intro-bubble-orbit 1.75s cubic-bezier(.18,.56,.35,1) var(--lag) both}
-  .immersive-home .water-intro .intro-glass{animation:intro-copy-reveal .65s ease-out 1.9s backwards}
-  .immersive-home .water-intro .scroll-invitation:not(:focus-visible){animation:intro-cue-reveal .65s ease-out 1.9s backwards}
+  .intro-light-reveal{animation:intro-darkness-lifts 4.9s ease-in-out both}
+  .intro-light-reveal::after{animation:intro-surface-light 4.6s ease-in-out both}
+  .immersive-home .water-intro .intro-glass{animation:intro-copy-reveal 1.25s ease-out 2.65s backwards}
+  .immersive-home .water-intro .scroll-invitation:not(:focus-visible){animation:intro-cue-reveal .85s ease-out 3.3s backwards}
 }
-@keyframes intro-bubble-orbit{
-  0%{opacity:0;transform:translateY(15vmin) rotate(var(--angle)) translateX(4vmin) scale(.4)}
-  24%{opacity:.85}
-  66%{opacity:.78}
-  100%{opacity:0;transform:translateY(-19vmin) rotate(calc(var(--angle) + 255deg)) translateX(var(--radius)) scale(1.2)}
-}
+@keyframes intro-darkness-lifts{0%,17%{opacity:1}45%{opacity:.84}77%{opacity:.28}100%{opacity:0}}
+@keyframes intro-surface-light{0%,17%{opacity:0;transform:scaleY(.25)}46%{opacity:.94;transform:scaleY(.72)}78%{opacity:.72;transform:scaleY(1.15)}100%{opacity:0;transform:scaleY(1.24)}}
 @keyframes intro-copy-reveal{from{opacity:0}to{opacity:var(--copy-opacity,1)}}
 @keyframes intro-cue-reveal{from{opacity:0}to{opacity:var(--cue-opacity,1)}}
 .intro-identity{display:grid;justify-items:center;gap:clamp(.55rem,1.4vw,.9rem)}
 .water-intro .intro-identity h1{margin:0;padding:.035em .12em .1em;color:#edfff9;font-family:Baskerville,"Iowan Old Style",Georgia,serif;font-size:clamp(58px,13vw,136px);font-style:italic;font-weight:400;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
 .intro-name-optics{position:absolute;pointer-events:none}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
-  .water-intro .intro-identity h1{background-image:repeating-radial-gradient(ellipse at 44% 75%,transparent 0 17px,#a7fcf65c 21px,#ffffffbf 23px,transparent 27px 58px),repeating-radial-gradient(ellipse at 70% 12%,transparent 0 19px,#b8fff480 22px,transparent 26px 66px),linear-gradient(172deg,#e8fffc 3%,#a6e9ef 39%,#d8f8f7 68%,#90d7df);background-size:130% 180%,125% 155%,100% 100%;background-position:35% 55%,65% 45%,center;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
-  @media(prefers-reduced-motion:no-preference){.water-intro .intro-identity h1{filter:url(#intro-name-refraction);animation:intro-name-light 2.6s ease-out 1.9s backwards}}
+  .water-intro .intro-identity h1{background-image:url("assets/intro-fish-reflections.svg"),linear-gradient(180deg,#b9e4e555 0%,#81bfc466 38%,#a9d6da84 100%),url("assets/underwater-rays.jpg");background-size:137% 100%,100% 100%,cover;background-position:50% center,center,center top;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.45px #add8d98c;text-shadow:none}
+  @media(prefers-reduced-motion:no-preference){.water-intro .intro-identity h1{filter:url(#intro-name-refraction);animation:intro-name-light 2.6s ease-out 2.65s backwards}}
 }
-@keyframes intro-name-light{from{background-position:0% 15%,100% 70%,center}to{background-position:35% 55%,65% 45%,center}}
+@keyframes intro-name-light{from{background-position:12% center,center,center top}to{background-position:50% center,center,center top}}
 .water-intro .intro-identity .intro-role{margin:0;color:#b9efe4;font-size:clamp(12px,1.65vw,16px);font-weight:700;letter-spacing:.15em;text-transform:uppercase}
 .intro-editorial{display:grid;justify-items:center;gap:clamp(.65rem,1.8vw,1rem);margin:clamp(1.2rem,3.5vw,2.1rem) auto 0;text-align:center}
 .intro-editorial::before{content:"";display:block;width:clamp(36px,9vw,78px);height:1px;margin-bottom:clamp(.15rem,1vw,.55rem);background:linear-gradient(90deg,transparent,#a8f2e0,transparent);box-shadow:0 0 10px #a8f2e07a}
@@ -92,6 +90,29 @@
 @keyframes cue-merge-rise{0%{opacity:0;transform:translate(-3px,-20px) scale(.7)}16%{opacity:.92;transform:translate(-3px,-26px) scale(1.05)}100%{opacity:0;transform:translate(var(--drift),-67px) scale(1.18)}}
 @media(prefers-reduced-motion:reduce){.scroll-invitation .cue-arrow,.scroll-invitation .cue-bubbles i{animation:none!important}.cue-bubbles{display:none}}
 .scroll-invitation:focus-visible{outline-color:#fff}
+/* Underwater title screen: a sonar mark, a title lockup, and a dive prompt. */
+.immersive-home .water-intro{padding-bottom:clamp(22px,4vh,40px)}
+.immersive-home .water-intro .intro-glass{max-width:860px;margin-block:auto}
+.intro-scroll-dock{display:grid;justify-items:center;gap:.85rem;padding-top:clamp(1rem,4vh,2rem);text-align:center}
+.intro-scroll-note{max-width:48ch;margin:0;color:#d3eeea;font-size:clamp(14px,1.95vw,17px);line-height:1.55;text-wrap:balance;opacity:var(--cue-opacity,1)}
+.intro-scroll-dock .scroll-invitation{position:relative;inset:auto;transform:none}
+@media(prefers-reduced-motion:no-preference){.intro-scroll-note{animation:intro-cue-reveal .85s ease-out 3.3s backwards}}
+.water-intro .intro-identity{position:relative;isolation:isolate;gap:.6rem}
+.water-intro .intro-identity .intro-role{grid-row:1}
+.water-intro .intro-identity h1{grid-row:2}
+.water-intro .intro-identity .intro-role{display:flex;align-items:center;justify-content:center;gap:.55rem;font-size:clamp(10px,1.7vw,14px);letter-spacing:.16em;text-wrap:balance}
+.water-intro .intro-role::before,.water-intro .intro-role::after{content:"";width:clamp(12px,4vw,42px);height:1px;flex:none;background:linear-gradient(90deg,transparent,#a8f2e0a0)}
+.water-intro .intro-role::after{transform:scaleX(-1)}
+.water-intro .intro-editorial{position:relative;margin-top:clamp(1.3rem,4.5vw,2.6rem);gap:.65rem}
+.water-intro .intro-editorial::before{width:6px;height:6px;margin-bottom:.45rem;border:1px solid #a4ece0;rotate:45deg;background:#addbd944;box-shadow:0 0 12px #85e3df67}
+.water-intro .intro-editorial .intro-kicker{max-width:38ch}
+.water-intro .intro-editorial .intro-experience{max-width:54ch}
+.water-intro .scroll-invitation{display:grid;place-items:start center;width:min(232px,76vw);aspect-ratio:240 / 119;padding:0;border:0;background:none;letter-spacing:.025em}
+.cue-jellyfish{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 10px #76e8e355)}
+.cue-jelly-label{position:relative;margin-top:17%;font-weight:650;text-shadow:0 1px 6px #091f31}
+.scroll-invitation:is(:hover,:focus-visible) .cue-jellyfish{filter:drop-shadow(0 0 14px #9affedaa)}
+@media(prefers-reduced-motion:no-preference){.scroll-invitation:is(:hover,:focus-visible) .cue-jelly-tentacles{transform-origin:50% 48%;animation:cue-jelly-sway .85s ease-in-out 2 alternate}}
+@keyframes cue-jelly-sway{to{transform:skewX(8deg) scaleY(.94)}}
 .immersive-home .rail{z-index:10;background:var(--cream);transition:opacity .35s ease,transform .35s ease,visibility .35s}
 .immersive-home.intro-active .rail{opacity:0;transform:translateX(-24px);visibility:hidden;pointer-events:none}
 .immersive-home #project-index{padding-top:30px}
