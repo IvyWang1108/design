@@ -10,12 +10,12 @@ document.querySelectorAll('.project-dive').forEach(section => {
   trigger.type = 'button';
   trigger.className = 'dive-trigger';
   trigger.setAttribute('aria-label', 'Scan the waterbed for a surprise project');
-  const indicator = document.createElement('span');
+  const indicator = document.createElement('button');
   const display = document.createElement('div');
   display.className = 'dive-display';
   scene.className = 'dive-scene';
-  indicator.className = 'dive-indicator';
-  indicator.setAttribute('aria-hidden', 'true');
+  indicator.type = 'button';
+  indicator.className = 'dive-indicator portfolio-action';
   svg.before(scene);
   display.append(indicator, result);
   section.querySelector('.dive-intro').append(display);
@@ -42,6 +42,7 @@ document.querySelectorAll('.project-dive').forEach(section => {
 
   function updateIndicator() {
     indicator.hidden = result.childElementCount > 0;
+    indicator.setAttribute('aria-disabled', String(casting));
     const ready = hovered || focused;
     scene.classList.toggle('is-ready', ready && !casting);
     scene.classList.toggle('is-casting', casting);
@@ -68,7 +69,8 @@ document.querySelectorAll('.project-dive').forEach(section => {
     const title = document.createElement('strong');
     title.textContent = name;
     const prompt = document.createElement('span');
-    prompt.textContent = 'Open project →';
+    prompt.className = 'portfolio-action portfolio-action--compact';
+    prompt.textContent = 'Open project';
     copy.append(title, prompt);
     link.append(cover, copy);
     result.replaceChildren(link);
@@ -76,6 +78,7 @@ document.querySelectorAll('.project-dive').forEach(section => {
 
   function drop() {
     if (casting || !eligible.length) return;
+    const fromIndicator = document.activeElement === indicator;
     const pool = eligible.length > 1 ? eligible.filter(i => i !== last) : eligible;
     const index = pool[Math.floor(Math.random() * pool.length)];
     last = index;
@@ -94,6 +97,7 @@ document.querySelectorAll('.project-dive').forEach(section => {
       casting = false;
       trigger.removeAttribute('aria-disabled');
       updateIndicator();
+      if (fromIndicator && document.activeElement === document.body) result.querySelector('a')?.focus();
     }
 
     if (motion.matches) { finish(); return; }
@@ -122,6 +126,7 @@ document.querySelectorAll('.project-dive').forEach(section => {
   scene.addEventListener('pointerenter', () => { hovered = true; updateIndicator(); });
   scene.addEventListener('pointerleave', () => { hovered = false; updateIndicator(); });
   trigger.addEventListener('click', drop);
+  indicator.addEventListener('click', drop);
   trigger.addEventListener('focus', () => { focused = true; updateIndicator(); });
   trigger.addEventListener('blur', () => { focused = false; updateIndicator(); });
   updateIndicator();

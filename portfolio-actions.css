@@ -1,0 +1,112 @@
+/* Flat ocean actions. The homepage jellyfish is styled in garden.css. */
+.portfolio-action {
+  --action-fill: #14596a;
+  --action-hover: #0d4353;
+  --action-ink: #f5ffff;
+  --action-edge: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  max-inline-size: 100%;
+  min-block-size: 44px;
+  padding: .65em 1.25em;
+  border: 1px solid var(--action-edge);
+  border-radius: 999px;
+  background: var(--action-fill);
+  color: var(--action-ink);
+  font: 600 .875rem/1.3 var(--body, sans-serif);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background-color .18s ease;
+}
+.portfolio-action--quiet {
+  --action-fill: #edf7f5;
+  --action-hover: #d4eeea;
+  --action-ink: #124958;
+  --action-edge: #77a7a8;
+}
+.portfolio-action--compact { padding-inline: 1em; font-size: .8125rem; }
+.portfolio-action[hidden] { display: none; }
+.dive-indicator.portfolio-action[aria-disabled="true"] { cursor: progress; }
+.project-dive .dive-indicator.portfolio-action,
+a.portfolio-action, .forms-theme a.portfolio-action.back {
+  color: var(--action-ink);
+  text-decoration: none;
+}
+.portfolio-action:focus-visible,
+.portfolio-media:focus-visible {
+  outline: 2px solid #ebffff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #18536e;
+}
+@media (hover: hover) and (pointer: fine) {
+  .portfolio-action:hover,
+  :is(.portfolio-media,.dive-card):hover .portfolio-action {
+    --action-fill: var(--action-hover);
+  }
+}
+
+.story-links { gap: .8rem; }
+.portfolio-caption-action, figcaption > .portfolio-action { display: flex; width: fit-content; margin-block: .5rem .25rem; }
+.industry-cta.portfolio-action { margin-block-start: .25rem; }
+.immersive-home .work-grid .project-card {
+  position: relative;
+  isolation: isolate;
+  border-radius: 13px;
+}
+.immersive-home .work-grid .project-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -8px;
+  border: 1px solid #48778440;
+  border-radius: 18px;
+  background: linear-gradient(155deg,#faffffad,#a6cbd744);
+  box-shadow: 0 8px 24px #173b471a;
+  opacity: 0;
+  pointer-events: none;
+}
+.immersive-home .work-grid .project-card:focus-visible::before { opacity: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .immersive-home .work-grid .project-card:hover::before { opacity: 1; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .immersive-home .work-grid .project-card::before { transition: opacity .25s ease; }
+  .immersive-home .work-grid .project-card .card-art img {
+    transition: transform .42s cubic-bezier(.22,.72,.28,1);
+  }
+  .immersive-home .work-grid .project-card:hover .card-art img { transform: scale(1.035); }
+}
+.portfolio-media { display: grid; justify-items: start; gap: .45rem; text-decoration: none; }
+.portfolio-media .portfolio-action { margin-bottom: .25rem; }
+.project-dive .dive-card span .portfolio-action { display: inline-flex; margin-block-start: .18rem; color: var(--action-ink); }
+
+summary.portfolio-action { list-style: none; width: fit-content; justify-content: flex-start; text-align: start; }
+summary.portfolio-action::-webkit-details-marker { display: none; }
+summary.portfolio-action::before {
+  content: "";
+  flex: 0 0 .75em;
+  height: .75em;
+  background: linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat,
+              linear-gradient(currentColor,currentColor) center / 1px 100% no-repeat;
+}
+details[open] > summary.portfolio-action::before { background-size: 100% 1px, 0 0; }
+details[open] > summary.portfolio-action { margin-bottom: .65rem; }
+
+.personal .bowl-button.portfolio-action { padding-inline: .65em 1em; }
+.personal .bowl-button.portfolio-action:hover { transform: none; }
+.personal .bowl-button.portfolio-action img { width: 30px; height: 30px; }
+#yogurt-gallery #yogurt-close.portfolio-action {
+  color: var(--action-ink);
+  background: var(--action-fill);
+  border-color: var(--action-edge);
+  font: 600 .875rem/1.3 var(--body, sans-serif);
+}
+#yogurt-gallery #yogurt-close.portfolio-action:focus-visible { outline-color: #ebffff; }
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-action { transition: none; }
+}

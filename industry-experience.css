@@ -1,0 +1,60 @@
+.industry-preview { padding-top: clamp(2.5rem,8vw,6rem); }
+.immersive-home .industry-preview { padding-top: 166px; }
+.industry-preview .section-head { margin-top: 0; }
+.industry-resume { max-width: 72ch; border-bottom: 1px solid var(--line); }
+.industry-resume-entry { padding-block: clamp(.9rem,2.6vw,1.5rem); border-top: 1px solid var(--line); }
+.industry-resume-entry header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .3rem 1rem; }
+.industry-resume-entry h3 { font-size: clamp(1.2rem,2.6vw,1.55rem); margin: 0 0 .2rem; }
+.industry-role,.industry-date { margin: 0; color: var(--muted); font-size: .88rem; }
+.industry-role { font-weight: 650; }
+.industry-responsibilities { max-width: 68ch; padding-inline-start: 1.2em; margin: .65rem 0; font-size: .95rem; line-height: 1.55; }
+.industry-responsibilities li + li { margin-top: .45rem; }
+.industry-cta { font-size: .84rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.immersive-home #industry-experience + #project-index { padding-top: clamp(1rem,4vw,2.5rem); }
+.industry-page { padding-block: clamp(2rem,7vw,5rem) 2rem; }
+.industry-page-hero { max-width: 60ch; padding-bottom: clamp(1.4rem,5vw,3rem); }
+.industry-page-hero h1 { margin: 1rem 0 .65rem; }
+.industry-page-hero p { font-size: clamp(1rem,2.2vw,1.25rem); color: var(--muted); }
+.industry-jumps { display: flex; flex-wrap: wrap; gap: .55rem; }
+.industry-jumps a { padding: .28rem .75rem; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; }
+.industry-jumps a:hover { background: #e6efde; }
+.industry-story { padding: clamp(1.25rem,4vw,3rem) 0; border-top: 1px solid var(--line); }
+.industry-story h2 { margin-bottom: .65rem; max-width: 25ch; }
+.industry-story .eyebrow { margin-bottom: .6rem; }
+.industry-kabbie-hero { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); gap: clamp(.8rem,3vw,2rem); align-items: center; padding: clamp(.85rem,3vw,1.8rem); background: #f5eee0; border-radius: 14px; margin-bottom: 1.6rem; }
+.industry-kabbie-hero p { margin-bottom: 0; }
+.industry-kabbie-hero figure { margin: 0; text-align: center; }
+.industry-kabbie-hero img { width: min(100%,14rem); height: auto; margin-inline: auto; }
+.industry-kabbie-hero figcaption { color: var(--muted); font-size: .75rem; }
+.kabbie-brand { margin-block: clamp(1.5rem,4vw,2.3rem); }
+.kabbie-brand > p { max-width: 65ch; }
+.kabbie-media { margin: 0; min-width: 0; }
+.kabbie-media > a { display: block; width: fit-content; max-width: 100%; }
+.kabbie-media :is(img,video) { display: block; width: 100%; height: auto; border: 1px solid #a271473d; border-radius: 12px; }
+.kabbie-media video { background: #263027; aspect-ratio: 4 / 3; object-fit: contain; }
+.kabbie-media figcaption { margin-top: .55rem; color: var(--muted); font-size: .87rem; line-height: 1.55; }
+.kabbie-media figcaption strong { color: var(--ink); }
+.kabbie-lesson { max-width: 43rem; }
+.kabbie-demo-grid { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); align-items: start; gap: clamp(.85rem,3vw,1.5rem); margin-top: 1.15rem; }
+.kabbie-chat-demo > a { max-width: min(100%,16rem); }
+.kabbie-journey { margin: 0 0 1rem; }
+@media (max-width:600px) { .kabbie-demo-grid { grid-template-columns: minmax(0,1fr); } }
+.industry-steps { list-style: none; padding: 0; margin: 1rem 0; counter-reset: industry-step; }
+.industry-steps li { counter-increment: industry-step; display: grid; min-width: 0; }
+.industry-steps li::before { content: "0" counter(industry-step); font-size: .76rem; font-weight: 700; color: #39685e; }
+.industry-steps li span { font-size: .92rem; color: var(--muted); }
+.industry-steps-kabbie { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; }
+.industry-steps-kabbie li { border-top: 2px solid #a27147; padding: .5rem 0 0; }
+.industry-steps-avary { display: grid; gap: .75rem; max-width: 59ch; }
+.industry-steps-avary li { grid-template-columns: auto minmax(0,1fr); column-gap: .7rem; padding: .7rem .85rem; background: #e9efeb; border-inline-start: 2px solid #477a73; border-radius: 0 8px 8px 0; }
+.industry-steps-avary li::before { grid-row: span 2; }
+.industry-delivery,.industry-disclosure { color: var(--muted); font-size: .9rem; }
+.industry-footer-link { padding-top: 1rem; border-top: 1px solid var(--line); }
+@media (max-width:700px) {
+  .immersive-home .industry-preview { padding-top: 150px; }
+  #industry-experience,.industry-story { scroll-margin-top: 115px; }
+}
+@media (max-width:480px) {
+  .industry-kabbie-hero { grid-template-columns:minmax(0,1fr); }
+  .industry-kabbie-hero img { max-width:9rem; }
+}
