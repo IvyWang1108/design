@@ -1,5 +1,50 @@
 #yogurt-gallery{box-sizing:border-box;width:min(1000px,94vw);max-height:90dvh;padding:clamp(20px,4vw,48px);border:1px solid #cbb2ff44;border-radius:24px;background:#12101d;color:#eee8f4;overflow:auto;box-shadow:0 24px 100px #0009}
 #yogurt-gallery::backdrop{background:#193d2bb3;backdrop-filter:blur(8px)}
+
+/* The right-hand leaf has a different print on each side. */
+.journal-trigger {
+  display: grid; justify-items: center; justify-self: center; gap: 1.3rem;
+  padding: 1rem .5rem .5rem; background: none; border: 0; cursor: pointer;
+  font: 700 .92rem/1.4 var(--body); color: #143e38;
+}
+.journal-trigger:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.journal-trigger:is(:hover,:focus-visible) > span:last-child { text-decoration: underline; text-underline-offset: .24em; }
+.journal-book {
+  position: relative; width: clamp(154px,18vw,202px); aspect-ratio: 1.55;
+  background: #19544e; border: 5px solid #19544e; border-radius: 8px;
+  box-shadow: 0 3px #103e39, 0 10px 14px -6px #21422a77;
+  perspective: 650px; transform: rotate(-5deg); transition: transform .45s ease;
+}
+.journal-book::before {
+  content: ""; position: absolute; left: 12%; bottom: -15px;
+  width: 11px; height: 22px; background: #d75b42;
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);
+}
+.journal-page, .journal-leaf { position: absolute; inset: 0 0 0 50%; }
+.journal-book > .journal-left { inset: 0 50% 0 0; }
+.journal-page {
+  display: grid; place-items: center; backface-visibility: hidden;
+  background: linear-gradient(var(--paper-edge),#d2c4a8,#f9f3df 14%,#fffbee 92%,#f4ead2);
+  box-shadow: 0 2px #d8c9ab, 0 3px #fffbee;
+}
+.journal-left { --paper-edge: to left; --tilt: -5deg; border-radius: 5px 1px 1px 5px; }
+.journal-right { --paper-edge: to right; --tilt: 5deg; border-radius: 1px 5px 5px 1px; }
+.journal-page img {
+  width: 79%; aspect-ratio: 1; object-fit: cover; object-position: 50% 57%;
+  box-sizing: content-box; border: 4px solid white; border-bottom-width: 13px;
+  transform: rotate(var(--tilt)); box-shadow: 0 2px 5px #503d2438;
+}
+.journal-leaf {
+  transform-origin: left center; transform-style: preserve-3d; transform: rotateY(-6deg);
+  transition: transform .72s cubic-bezier(.32,.05,.18,1);
+}
+.journal-leaf .journal-page { inset: 0; }
+.journal-leaf .journal-left { transform: rotateY(180deg); }
+.journal-trigger:is(:hover,:focus-visible) .journal-book { transform: translateY(-4px) rotate(-1deg); }
+.journal-trigger:is(:hover,:focus-visible) .journal-leaf { transform: rotateY(-179deg); }
+@media (prefers-reduced-motion: reduce) {
+  .journal-book, .journal-leaf { transition: none; }
+}
 #yogurt-gallery{background:#f7f5eb;color:#193d2b;border-color:#cbd1c2;box-shadow:none}
 #yogurt-gallery .yogurt-toolbar,#yogurt-gallery .yogurt-intro,#yogurt-gallery figcaption{color:#526454}
 #yogurt-gallery #yogurt-close{color:#193d2b;background:#d5ed81;border-color:#285239}

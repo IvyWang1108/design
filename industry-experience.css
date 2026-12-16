@@ -46,31 +46,36 @@
 .kabbie-media video { background: #263027; aspect-ratio: 4 / 3; object-fit: contain; }
 .kabbie-media figcaption { margin-top: .55rem; color: var(--muted); font-size: .87rem; line-height: 1.55; }
 .kabbie-media figcaption strong { color: var(--ink); }
-.kabbie-lesson { max-width: 43rem; }
-.kabbie-demo-grid { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); align-items: start; gap: clamp(.85rem,3vw,1.5rem); margin-top: 1.15rem; }
-.kabbie-chat-demo > a { max-width: min(100%,16rem); }
-.kabbie-journey { margin: 0 0 1rem; }
-@media (max-width:600px) { .kabbie-demo-grid { grid-template-columns: minmax(0,1fr); } }
-.industry-steps { list-style: none; padding: 0; margin: 1rem 0; counter-reset: industry-step; }
-.industry-steps li { counter-increment: industry-step; display: grid; min-width: 0; }
-.industry-steps li::before { content: "0" counter(industry-step); font-size: .76rem; font-weight: 700; color: #39685e; }
-.industry-steps li span { font-size: .92rem; color: var(--muted); }
-.industry-steps-kabbie { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; }
-.industry-steps-kabbie li { align-content: start; gap: .25rem; }
-/* Each illustration includes its step number in the original artwork. */
-.industry-steps-kabbie li::before { content: none; }
-.industry-steps-kabbie .step-art {
-  display: block;
-  aspect-ratio: 400 / 266;
-  background: #f5eee0 url("assets/kabbie-guided-journey.jpg") var(--panel-x) 57.44% / 450% auto no-repeat;
-  border-radius: 12px;
-  margin-bottom: .4rem;
+.kabbie-brand > h3:not(:first-child) { margin: 2.3rem 0 .65rem; }
+.kabbie-brand > p { margin: 0 0 1rem; }
+.kabbie-journey { margin-top: 1.25rem; }
+.kabbie-demo-grid, .kabbie-qa { display: grid; gap: clamp(1rem,3vw,2rem); }
+.kabbie-demo-grid { grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 1.2rem; }
+.kabbie-demo-grid video { aspect-ratio: 3 / 2; }
+.kabbie-player { position: relative; }
+.kabbie-player button {
+  position: absolute; bottom: .6rem; right: .6rem; min-height: 44px;
+  border: 1px solid #fff8; border-radius: 2rem; padding: .4rem 1rem;
+  background: #142f2ded; color: white; font: 600 .85rem var(--body);
+  cursor: pointer; transition: opacity .18s ease;
 }
-.industry-steps-kabbie li:nth-child(1) { --panel-x: 3.79%; }
-.industry-steps-kabbie li:nth-child(2) { --panel-x: 34.43%; }
-.industry-steps-kabbie li:nth-child(3) { --panel-x: 65.14%; }
-.industry-steps-kabbie li:nth-child(4) { --panel-x: 95.86%; }
-@media (max-width: 480px) { .industry-steps-kabbie { grid-template-columns: 1fr; } }
+.kabbie-player button:focus-visible { outline: 3px solid white; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .kabbie-player.is-playing:not(:hover) button:not(:focus-visible) { opacity: 0; }
+}
+.kabbie-qa {
+  margin-top: 2.3rem; align-items: center; grid-template-columns: minmax(0,1fr) minmax(12rem,32%);
+  padding: clamp(1rem,3vw,2rem); background: #f5eee0; border-radius: 14px;
+}
+.kabbie-qa :is(h3,p) { margin: 0 0 .8rem; }
+.kabbie-qa p:last-child { margin-bottom: 0; }
+.kabbie-chat-demo { max-width: 16rem; justify-self: center; }
+@media (max-width: 800px) {
+  .kabbie-qa { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .kabbie-demo-grid { grid-template-columns: 1fr; }
+}
 .industry-steps-avary { display: grid; gap: .75rem; max-width: 59ch; }
 .industry-steps-avary li { grid-template-columns: auto minmax(0,1fr); column-gap: .7rem; padding: .7rem .85rem; background: #e9efeb; border-inline-start: 2px solid #477a73; border-radius: 0 8px 8px 0; }
 .industry-steps-avary li::before { grid-row: span 2; }
