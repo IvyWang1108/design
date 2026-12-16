@@ -39,7 +39,6 @@
 .forms-priorities { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap: .75rem; list-style: none; counter-reset: forms-priority; }
 .forms-priorities li { counter-increment: forms-priority; padding-top: .65rem; border-top: 1px solid var(--story-accent); font-size: .9rem; }
 .forms-priorities li::before { content: "0" counter(forms-priority); display: block; font-size: .75rem; color: var(--story-accent); }
-[data-case-story="forms"] .case-hero .story-cover img { max-height: 17rem; }
 
 /* Health Search — a two-path research comparison. */
 .search-pathways { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap: .75rem; }
@@ -67,19 +66,77 @@
 .city-signals > div { border-inline-start: 2px solid var(--story-accent); padding-inline-start: .8rem; }
 
 /* WellNut — give the character and its progression equal billing. */
-.wellnut-sequence { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; counter-reset: wellnut-stage; }
-.wellnut-sequence li { counter-increment: wellnut-stage; border: 1px solid var(--line); border-radius: 999px; padding: .3rem .65rem; font-size: .78rem; }
-.wellnut-sequence li::before { content: "0" counter(wellnut-stage) " · "; font-weight: 700; }
+.wellnut-sequence { display: grid; list-style: none; counter-reset: wellnut-stage; }
+.wellnut-sequence li { counter-increment: wellnut-stage; display: flex; align-items: center; gap: .65rem; padding: .55rem 0; font-size: .86rem; font-weight: 600; line-height: 1.4; }
+.wellnut-sequence li::before { content: counter(wellnut-stage,decimal-leading-zero); flex: none; background: #e2eaca; border-radius: 50%; width: 2rem; text-align: center; line-height: 2rem; font-size: .78rem; }
+@container (min-width: 32rem) {
+  .wellnut-sequence { grid-template-columns: repeat(3,1fr); gap: 1rem; }
+  .wellnut-sequence li { border-top: 2px solid var(--story-accent); align-items: start; flex-direction: column; }
+}
 [data-case-story="wellnut"] .case-hero .story-cover img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 32% center; }
 
 @container (min-width: 35rem) {
-  [data-case-story="forms"] .story-lead { grid-template-columns: 3fr 2fr; }
   [data-case-story="friction"] .story-lead { grid-template-columns: 1fr 1.05fr; }
   [data-case-story="lego"] .story-lead { grid-template-columns: 3fr 1.55fr; }
   [data-case-story="wellnut"] .story-lead { grid-template-columns: 1fr 1.05fr; }
 }
 
-.case-hero .facts .story-skills { flex-basis: min(100%, 23rem); }
+.case-hero .facts { grid-template-columns: 1fr; gap: 1rem; }
+.case-hero .facts dt { font-weight: 700; margin-bottom: .25rem; }
+.case-hero .facts .story-skills { order: 1; grid-column: 1 / -1; padding-top: .85rem; border-top: 1px solid var(--line); }
+@container (min-width: 28rem) {
+  .case-hero .facts { grid-template-columns: repeat(2,1fr); }
+  .case-hero .facts:has(> :nth-child(4)) { grid-template-columns: repeat(3,1fr); }
+}
+
+.study-symbol { display: block; width: 1.55rem; height: 1.55rem; flex: none; }
+.session-roles { margin-block: 2rem; container-type: inline-size; }
+.session-roles h3 { margin-bottom: .5rem; }
+.session-roles dl { display: grid; gap: .65rem; margin: 1rem 0 0; }
+.session-roles dl > div {
+  --brick: #ffdb66;
+  display: flex; flex-direction: column; gap: .55rem;
+  padding: 1rem; background: color-mix(in srgb,var(--brick) 17%,transparent);
+  border-top: 4px solid var(--brick); border-radius: 4px 4px 12px 12px;
+}
+.session-roles dl > div:nth-child(2) { --brick: #84c8ef; }
+.session-roles dl > div:nth-child(3) { --brick: #ff9984; }
+.session-roles dt { display: flex; align-items: center; gap: .6rem; font-weight: 700; }
+.session-roles svg { background: var(--brick); padding: .48rem; box-sizing: content-box; border-radius: .7rem; }
+.session-roles dd { margin: 0; font-size: .9rem; line-height: 1.5; }
+.session-roles dd:last-child { margin-top: auto; padding-top: .65rem; border-top: 1px solid #15392830; font-weight: 700; font-size: .8rem; }
+@container (min-width: 32rem) {
+  .session-roles dl { grid-template-columns: repeat(3,1fr); }
+  .session-roles dt { flex-direction: column; align-items: start; }
+}
+.brick-count {
+  display: block; height: 7px; margin-block: .35rem .5rem;
+  background: linear-gradient(to right,var(--story-accent) calc(var(--completed) * 20%),var(--line) 0);
+  mask: repeating-linear-gradient(to right,black 0 17%,transparent 17% 20%);
+}
+
+.study-inline .task-stream { padding: 0; list-style: none; }
+.task-stream li { display: flex; align-items: start; gap: 1rem; border-top: 1px solid var(--line); padding-block: .9rem .3rem; }
+.task-stream strong { display: block; }
+.task-stream svg { padding: .65rem; box-sizing: content-box; background: #b13b8514; border-radius: 50%; color: #922967; }
+.city-signals dt .study-symbol { display: inline-block; vertical-align: middle; color: var(--story-accent); margin-right: .4rem; }
+[data-case-story="city"] .study-inline > ol { list-style: none; padding: 0; counter-reset: build; }
+[data-case-story="city"] .study-inline > ol > li {
+  counter-increment: build; position: relative; margin: 0 0 0 .9rem;
+  padding: 0 0 1.3rem 1.65rem; border-left: 1px solid var(--line);
+}
+[data-case-story="city"] .study-inline > ol > li:last-child { border-color: transparent; padding-bottom: 0; }
+[data-case-story="city"] .study-inline > ol > li::before {
+  content: counter(build); position: absolute; left: -.9rem; top: 0;
+  width: 1.8rem; line-height: 1.8rem; border-radius: 50%; background: #cce7ee;
+  font-size: .85rem; text-align: center; font-weight: bold;
+}
+[data-case-story="city"] .study-inline > ol strong { display: block; }
+[data-case-story="forms"] .design-implications ul { padding: 0; list-style: none; counter-reset: need; }
+.design-implications ul > li { counter-increment: need; position: relative; border-top: 1px solid var(--line); padding: .9rem 0 0 2.7rem; }
+.design-implications ul > li::before { content: counter(need,decimal-leading-zero); position: absolute; left: 0; color: var(--story-accent); font-weight: bold; }
+.search-pathways > div:first-child { background: color-mix(in srgb,var(--story-accent) 9%,transparent); }
+.search-pathways dt { border-bottom: 1px solid var(--line); padding-bottom: .5rem; }
 .reflection-chat { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(.6rem, 2vw, 1rem); max-width: 46rem; margin-block-start: 1.25rem; }
 .reflection-chat .reflection-avatar { width: clamp(34px, 6vw, 48px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 2px solid var(--story-accent); }
 .reflection-thread { display: grid; gap: .75rem; }

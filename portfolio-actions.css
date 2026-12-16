@@ -45,57 +45,118 @@ a.portfolio-action, .forms-theme a.portfolio-action.back {
 }
 @media (hover: hover) and (pointer: fine) {
   .portfolio-action:hover,
-  :is(.portfolio-media,.dive-card):hover .portfolio-action {
+  .dive-card:hover .portfolio-action {
     --action-fill: var(--action-hover);
   }
 }
 
-.story-links { gap: .8rem; }
-.portfolio-caption-action, figcaption > .portfolio-action { display: flex; width: fit-content; margin-block: .5rem .25rem; }
-.industry-cta.portfolio-action { margin-block-start: .25rem; }
-.immersive-home .work-grid .project-card {
-  position: relative;
-  isolation: isolate;
-  border-radius: 13px;
+/* In-page shortcuts use the case study's accent instead of the primary fill. */
+.case-hero .story-links { gap: .6rem; }
+.case-hero .story-links .portfolio-action {
+  --action-ink: var(--ink);
+  --action-fill: transparent;
+  --action-edge: color-mix(in srgb, var(--story-accent) 50%, var(--line));
+  border-radius: 8px;
+  padding: .6em .9em;
+  text-align: start;
+  transition: background-color .18s ease, border-color .18s ease;
 }
-.immersive-home .work-grid .project-card::before {
+.case-hero .story-links .portfolio-action::before {
   content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -8px;
-  border: 1px solid #48778440;
-  border-radius: 18px;
-  background: linear-gradient(155deg,#faffffad,#a6cbd744);
-  box-shadow: 0 8px 24px #173b471a;
-  opacity: 0;
-  pointer-events: none;
+  flex: none;
+  width: .72em;
+  height: 1em;
+  background: var(--story-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%);
 }
-.immersive-home .work-grid .project-card:focus-visible::before { opacity: 1; }
-@media (hover: hover) and (pointer: fine) {
-  .immersive-home .work-grid .project-card:hover::before { opacity: 1; }
+.case-hero .story-links .portfolio-action:is(:hover,:focus-visible) {
+  --action-fill: color-mix(in srgb, var(--story-accent) 13%, transparent);
+  --action-edge: var(--story-accent);
 }
+@media (prefers-reduced-motion: reduce) {
+  .case-hero .story-links .portfolio-action { transition: none; }
+}
+figcaption > .portfolio-action { display: flex; width: fit-content; margin-block: .5rem .25rem; }
+.industry-cta.portfolio-action { margin-block-start: .25rem; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .immersive-home .work-grid .project-card::before { transition: opacity .25s ease; }
   .immersive-home .work-grid .project-card .card-art img {
     transition: transform .42s cubic-bezier(.22,.72,.28,1);
   }
   .immersive-home .work-grid .project-card:hover .card-art img { transform: scale(1.035); }
 }
-.portfolio-media { display: grid; justify-items: start; gap: .45rem; text-decoration: none; }
-.portfolio-media .portfolio-action { margin-bottom: .25rem; }
+.portfolio-media {
+  position: relative;
+  display: block;
+  cursor: zoom-in;
+  text-decoration: none;
+  container-type: inline-size;
+}
+.portfolio-media::after {
+  content: "Click to enlarge";
+  position: absolute;
+  inset: auto .6rem .6rem auto;
+  padding: .45rem .75rem .45rem 2rem;
+  border-radius: 999px;
+  background: #fffffff0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23124958' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='M15 15l6 6M7 10h6M10 7v6'/%3E%3C/svg%3E") .65rem center / 1rem no-repeat;
+  color: #124958;
+  font: 600 .78rem/1.3 var(--body, sans-serif);
+  box-shadow: 0 1px 6px #08293933;
+  pointer-events: none;
+  opacity: 0;
+}
+.portfolio-media:is(:hover,:focus-visible)::after { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-media::after { transition: opacity .18s ease; }
+}
+@container (max-width: 11rem) {
+  .portfolio-media::after { content: ""; padding: 1rem; background-position: center; inset: auto .3rem .3rem auto; }
+}
+@media (hover: none) {
+  .portfolio-media::after { content: ""; opacity: 1; padding: 1rem; background-position: center; inset: auto .3rem .3rem auto; }
+}
 .project-dive .dive-card span .portfolio-action { display: inline-flex; margin-block-start: .18rem; color: var(--action-ink); }
 
-summary.portfolio-action { list-style: none; width: fit-content; justify-content: flex-start; text-align: start; }
-summary.portfolio-action::-webkit-details-marker { display: none; }
-summary.portfolio-action::before {
-  content: "";
-  flex: 0 0 .75em;
-  height: .75em;
-  background: linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat,
-              linear-gradient(currentColor,currentColor) center / 1px 100% no-repeat;
+/* Only supporting material folds away. */
+[data-case-story] .case-section details {
+  margin: 1rem 0;
+  padding: 0;
+  border: 0;
+  border-block: 1px solid var(--line);
+  border-radius: 0;
 }
-details[open] > summary.portfolio-action::before { background-size: 100% 1px, 0 0; }
-details[open] > summary.portfolio-action { margin-bottom: .65rem; }
+[data-case-story] .case-section details + details { margin-top: -1rem; border-top: 0; }
+[data-case-story] .case-section details[open] { padding-bottom: 1rem; }
+[data-case-story] summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 48px;
+  padding: .85rem .25rem;
+  list-style: none;
+  line-height: 1.4;
+  font-size: .96rem;
+}
+[data-case-story] summary::-webkit-details-marker { display: none; }
+[data-case-story] summary:hover { background: color-mix(in srgb, var(--story-accent) 8%, transparent); }
+[data-case-story] summary:focus-visible { outline-offset: -3px; }
+[data-case-story] summary::after {
+  content: "";
+  flex: 0 0 .52rem;
+  height: .52rem;
+  margin-inline-end: .4rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+[data-case-story] details[open] > summary::after { transform: rotate(225deg); }
+[data-case-story] .study-inline { margin-block: 1.5rem; }
+[data-case-story] .study-inline h3 { margin: 0 0 .75rem; }
+[data-case-story] .study-inline li + li { margin-top: .65rem; }
+[data-case-story] .study-task { margin-block: 1.75rem; }
+[data-case-story] .study-task h4 { margin-bottom: .5rem; font-size: 1.08rem; }
+[data-case-story] .study-task h5 { margin: .75rem 0; font-size: 1rem; }
+[data-case-story="search"] .gallery figcaption strong { display: block; margin-bottom: .25rem; }
 
 .personal .bowl-button.portfolio-action { padding-inline: .65em 1em; }
 .personal .bowl-button.portfolio-action:hover { transform: none; }

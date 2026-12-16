@@ -348,6 +348,9 @@
 .about-night .about-ocean-hero{container-type:inline-size}
 .about-night .about-ocean-hero h1{width:100%;max-width:none;margin:0;text-align:center;font-size:clamp(24px,5.5cqi,82px);text-wrap:balance;text-shadow:0 2px 18px #061826}
 .about-night .about-ocean-motto{padding-top:32px}
+.about-night .about-chapters > h2 { display:flex; align-items:center; gap:.75rem; margin:2rem 0 .6rem; font-size:clamp(1.25rem,2vw,1.6rem); line-height:1.25; }
+.about-night .about-chapters > h2:first-child { margin-top:0; }
+.about-night .about-chapters > h2::before { content:""; width:1.6rem; height:2px; background:#9ce1d7; flex:none; }
 @media(max-width:700px){.about-ocean{inset-inline:-22px}}
 .about-ocean-motto{margin:0 0 50px;text-align:center;color:var(--muted);font:italic 17px/1.5 Georgia,serif;text-shadow:0 -1px #081522}
 @media(min-width:701px){.about-ocean-motto{--rail-width:230px;width:max-content;max-width:100%;margin-inline-start:calc(50vw - var(--rail-width) - var(--space));translate:-50% 0}}

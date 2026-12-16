@@ -1,4 +1,16 @@
 .industry-preview { padding-top: clamp(2.5rem,8vw,6rem); }
+.industry-preview .industry-resume { border-left: 1px solid var(--line); padding-left: clamp(1rem,3vw,2rem); }
+.industry-resume-entry h3 { position: relative; }
+.industry-resume-entry h3::before {
+  content: ""; position: absolute; left: calc(-1 * clamp(1rem,3vw,2rem) - 6px); top: .42em;
+  width: 11px; height: 11px; border-radius: 50%; background: #26766f; box-shadow: 0 0 0 4px #d5e7dd;
+}
+.industry-resume-entry + .industry-resume-entry h3::before { background: #56718c; }
+.industry-page .kabbie-palette { display: flex; flex-wrap: wrap; gap: .65rem 1.25rem; list-style: none; padding: 0; margin: 1rem 0 1.5rem; }
+.kabbie-palette li { display: flex; align-items: center; gap: .5rem; font-size: .82rem; font-weight: 600; }
+.kabbie-palette li::before { content: ""; width: 1.65rem; height: 1.65rem; border-radius: 50%; border: 1px solid #26322833; background: #263228; }
+.kabbie-palette li:nth-child(2)::before { background: #faf5e9; }
+.kabbie-palette li:last-child::before { background: #805528; }
 .immersive-home .industry-preview { padding-top: 166px; }
 .industry-preview .section-head { margin-top: 0; }
 .industry-resume { max-width: 72ch; border-bottom: 1px solid var(--line); }
@@ -29,7 +41,7 @@
 .kabbie-brand { margin-block: clamp(1.5rem,4vw,2.3rem); }
 .kabbie-brand > p { max-width: 65ch; }
 .kabbie-media { margin: 0; min-width: 0; }
-.kabbie-media > a { display: block; width: fit-content; max-width: 100%; }
+.kabbie-media > a { display: block; width: 100%; max-width: 100%; }
 .kabbie-media :is(img,video) { display: block; width: 100%; height: auto; border: 1px solid #a271473d; border-radius: 12px; }
 .kabbie-media video { background: #263027; aspect-ratio: 4 / 3; object-fit: contain; }
 .kabbie-media figcaption { margin-top: .55rem; color: var(--muted); font-size: .87rem; line-height: 1.55; }
@@ -44,7 +56,21 @@
 .industry-steps li::before { content: "0" counter(industry-step); font-size: .76rem; font-weight: 700; color: #39685e; }
 .industry-steps li span { font-size: .92rem; color: var(--muted); }
 .industry-steps-kabbie { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; }
-.industry-steps-kabbie li { border-top: 2px solid #a27147; padding: .5rem 0 0; }
+.industry-steps-kabbie li { align-content: start; gap: .25rem; }
+/* Each illustration includes its step number in the original artwork. */
+.industry-steps-kabbie li::before { content: none; }
+.industry-steps-kabbie .step-art {
+  display: block;
+  aspect-ratio: 400 / 266;
+  background: #f5eee0 url("assets/kabbie-guided-journey.jpg") var(--panel-x) 57.44% / 450% auto no-repeat;
+  border-radius: 12px;
+  margin-bottom: .4rem;
+}
+.industry-steps-kabbie li:nth-child(1) { --panel-x: 3.79%; }
+.industry-steps-kabbie li:nth-child(2) { --panel-x: 34.43%; }
+.industry-steps-kabbie li:nth-child(3) { --panel-x: 65.14%; }
+.industry-steps-kabbie li:nth-child(4) { --panel-x: 95.86%; }
+@media (max-width: 480px) { .industry-steps-kabbie { grid-template-columns: 1fr; } }
 .industry-steps-avary { display: grid; gap: .75rem; max-width: 59ch; }
 .industry-steps-avary li { grid-template-columns: auto minmax(0,1fr); column-gap: .7rem; padding: .7rem .85rem; background: #e9efeb; border-inline-start: 2px solid #477a73; border-radius: 0 8px 8px 0; }
 .industry-steps-avary li::before { grid-row: span 2; }
