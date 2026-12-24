@@ -28,7 +28,7 @@
 .water-intro .intro-experience{color:#f3f0e5;max-width:52ch}
 .immersive-home .water-intro .intro-glass{max-width:760px;padding:clamp(12px,3vw,32px) clamp(8px,4vw,42px);color:#f1fff9}
 .intro-light-reveal,.intro-light-reveal::after{position:absolute;inset:0;pointer-events:none}
-.intro-light-reveal{background:radial-gradient(ellipse 65% 92% at 46% -12%,#102f38 0%,#071a25 51%,#020b14 100%);opacity:0}
+.intro-light-reveal{background:radial-gradient(ellipse 65% 92% at 46% -12%,#0a224b 0%,#04112b 51%,#020b14 100%);opacity:0}
 .intro-light-reveal::after{content:"";background:conic-gradient(from 139deg at 46% -12%,transparent 0deg,#a6e7e627 10deg,transparent 18deg,#bdebdc56 25deg,transparent 34deg,#9bd7e137 47deg,transparent 61deg,#b1e8e326 71deg,transparent 85deg);mask-image:radial-gradient(ellipse 68% 108% at 46% -12%,#000 0%,#000b 34%,transparent 78%);filter:blur(clamp(8px,1.4vw,22px));opacity:0;transform-origin:46% 0}
 @media(prefers-reduced-motion:no-preference){
   .intro-light-reveal{animation:intro-darkness-lifts 4.9s ease-in-out both}
@@ -41,10 +41,10 @@
 @keyframes intro-copy-reveal{from{opacity:0}to{opacity:var(--copy-opacity,1)}}
 @keyframes intro-cue-reveal{from{opacity:0}to{opacity:var(--cue-opacity,1)}}
 .intro-identity{display:grid;justify-items:center;gap:clamp(.55rem,1.4vw,.9rem)}
-.water-intro .intro-identity h1{margin:0;padding:.035em .12em .1em;color:#edfff9;font-family:Baskerville,"Iowan Old Style",Georgia,serif;font-size:clamp(58px,13vw,136px);font-style:italic;font-weight:400;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
+.water-intro .intro-identity h1{margin:0;padding:.035em .12em .1em;color:#c9e3ff;font-family:Baskerville,"Iowan Old Style",Georgia,serif;font-size:clamp(58px,13vw,136px);font-style:italic;font-weight:400;letter-spacing:-.045em;line-height:.98;text-wrap:balance}
 .intro-name-optics{position:absolute;pointer-events:none}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
-  .water-intro .intro-identity h1{background-image:url("assets/intro-fish-reflections.svg"),linear-gradient(180deg,#b9e4e555 0%,#81bfc466 38%,#a9d6da84 100%),url("assets/underwater-rays.jpg");background-size:137% 100%,100% 100%,cover;background-position:50% center,center,center top;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.45px #add8d98c;text-shadow:none}
+  .water-intro .intro-identity h1{background-image:url("assets/intro-fish-reflections.svg"),linear-gradient(180deg,#e2f1ffdb 0%,#a1c8ffce 38%,#c8e3ffdb 100%),url("assets/underwater-rays.jpg");background-size:137% 100%,100% 100%,cover;background-position:50% center,center,center top;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.45px #d4eaffaa;text-shadow:none}
   @media(prefers-reduced-motion:no-preference){.water-intro .intro-identity h1{filter:url(#intro-name-refraction);animation:intro-name-light 2.6s ease-out 2.65s backwards}}
 }
 @keyframes intro-name-light{from{background-position:12% center,center,center top}to{background-position:50% center,center,center top}}
@@ -53,7 +53,7 @@
 .intro-editorial::before{content:"";display:block;width:clamp(36px,9vw,78px);height:1px;margin-bottom:clamp(.15rem,1vw,.55rem);background:linear-gradient(90deg,transparent,#a8f2e0,transparent);box-shadow:0 0 10px #a8f2e07a}
 .water-intro .intro-editorial .intro-kicker{max-width:34ch;margin:0;color:#f1fff9;font:500 clamp(17px,2.7vw,25px)/1.3 var(--body);letter-spacing:-.025em;text-transform:none;text-wrap:balance}
 .water-intro .intro-editorial .intro-experience{max-width:58ch;margin:0;color:#d3eeea;font-size:clamp(14px,1.95vw,17px);line-height:1.65;text-wrap:pretty}
-.water-intro .water-surface{background:url("assets/underwater-rays.jpg") center top/cover;animation:none;inset:-12%;opacity:.9;filter:saturate(.8) blur(.3px);transform:translate3d(0,var(--ocean-scroll,0px),0)}
+.water-intro .water-surface{background:url("assets/underwater-rays.jpg") center top/cover;animation:none;inset:-12%;opacity:.9;filter:hue-rotate(28deg) saturate(1.25) blur(.3px);transform:translate3d(0,var(--ocean-scroll,0px),0)}
 .water-intro .water-reflections{animation:none;opacity:.12}
 .water-intro .intro-glass{animation:none;transform:translate3d(0,var(--copy-scroll,0px),0);opacity:var(--copy-opacity,1)}
 .water-intro .scroll-invitation{opacity:var(--cue-opacity,1)}
@@ -108,9 +108,9 @@
 .water-intro .intro-editorial .intro-kicker{max-width:38ch}
 .water-intro .intro-editorial .intro-experience{max-width:54ch}
 .water-intro .scroll-invitation{display:grid;place-items:start center;width:min(232px,76vw);aspect-ratio:240 / 119;padding:0;border:0;background:none;letter-spacing:.025em}
-.cue-jellyfish{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 10px #76e8e355)}
+.cue-jellyfish{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 10px #4076cc33)}
 .cue-jelly-label{position:relative;margin-top:17%;font-weight:650;text-shadow:0 1px 6px #091f31}
-.scroll-invitation:is(:hover,:focus-visible) .cue-jellyfish{filter:drop-shadow(0 0 14px #9affedaa)}
+.scroll-invitation:is(:hover,:focus-visible) .cue-jellyfish{filter:drop-shadow(0 0 14px #689fef88)}
 @media(prefers-reduced-motion:no-preference){.scroll-invitation:is(:hover,:focus-visible) .cue-jelly-tentacles{transform-origin:50% 48%;animation:cue-jelly-sway .85s ease-in-out 2 alternate}}
 @keyframes cue-jelly-sway{to{transform:skewX(8deg) scaleY(.94)}}
 .immersive-home .rail{z-index:10;background:var(--cream);transition:opacity .35s ease,transform .35s ease,visibility .35s}
@@ -303,9 +303,41 @@
 .immersive-home .work-grid .card-copy .eyebrow{display:block}
 .immersive-home .work-grid .card-copy .eyebrow::before{content:"";display:inline-block;width:15px;height:2px;margin-right:8px;vertical-align:middle;background:var(--cover-accent);border-radius:2px}
 .immersive-home .work-grid .project-card:is(:hover,:focus-visible) h3{text-decoration:underline;text-decoration-color:var(--cover-accent);text-underline-offset:.16em}
-.immersive-home .water-intro::after{background:linear-gradient(180deg,#092d3655,#092d367d 45%,#092d3670 60%,#18404b 100%)}
-.immersive-home main{background:linear-gradient(180deg,#18404b 0,#557f84 65px,#aecbc7 140px,#d5e6df 215px,#e2ede5 410px,#eff1e8 900px,#f2f3eb 100%)}
-.immersive-home .rail{background:radial-gradient(ellipse at 0 0,#edf3eb 0%,transparent 45%),linear-gradient(145deg,#e3eee7 0%,#dceae3 60%,#c7dfd9 100%);border-color:#819f9833;opacity:var(--rail-reveal,1);transition:none}
+.immersive-home .water-intro::after{background:linear-gradient(180deg,#75ceff66 0%,#348cda35 14%,#06275680 32%,#0729529e 62%,#041b40 100%)}
+.immersive-home {
+  --cream:#f8fafc;
+  --ink:#102c4d;
+  --muted:#405871;
+  --line:#b6cadb;
+  --green:#164c86;
+  --lime:#cce4fa;
+  background:#f9fafb;
+}
+.immersive-home main {
+  background:linear-gradient(180deg,#041b40 0,#365e88 48px,#9bbddc 100px,#dcebf8 164px,#eff6fc 420px,#f9fafb 900px,#f9fafb 100%);
+}
+.immersive-home .rail {
+  background:radial-gradient(ellipse at 0 0,#ffffff 0%,transparent 50%),linear-gradient(165deg,#f0f6fc 0%,#e9f2fa 55%,#daeafa 100%);
+  border-color:var(--line); opacity:var(--rail-reveal,1); transition:none;
+}
+.immersive-home .rail .rail-footer .rail-note { color:var(--muted); text-shadow:none; }
+.immersive-home .rail nav[aria-label="Main navigation"] a:is(:hover,:focus-visible),
+.immersive-home .rail-resume-slot .rail-resume:is(:hover,:focus-visible) {
+  background:#d8eafd; border-color:#5985ac; box-shadow:0 0 0 2px #588abd24;
+}
+.immersive-home .industry-resume .industry-resume-entry h3::before {
+  background:#1b5891; box-shadow:0 0 0 4px #d9ebfb;
+}
+.immersive-home .industry-resume .industry-resume-entry + .industry-resume-entry h3::before { background:#55669c; }
+.immersive-home .personal {
+  background:linear-gradient(135deg,#e8f3fe,#d8e9fb); border:1px solid var(--line);
+}
+.immersive-home .personal .journal-trigger { color:var(--ink); }
+.immersive-home .personal .journal-trigger:focus-visible { outline-color:var(--green); }
+.immersive-home main a.portfolio-action {
+  --action-fill:#123c6b; --action-hover:#07284f; --action-ink:#fff;
+}
+.immersive-home main a.portfolio-action:hover { --action-fill:var(--action-hover); }
 .immersive-home .rail{transform:translateX(var(--rail-drift,0px))}
 .immersive-home.intro-active .rail{transform:none}
 .immersive-home main{position:relative;--home-gutter:230px}
