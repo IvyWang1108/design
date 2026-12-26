@@ -299,6 +299,31 @@
 .immersive-home .work-grid .card-art.forms{box-shadow:none}
 .immersive-home .work-grid .card-art.forms::after{content:none}
 .immersive-home .work-grid .card-art.forms img{object-fit:contain}
+.immersive-home .work-grid .project-card .card-art.wellnut {
+  background: url("assets/wellnut-lab.jpg") center / cover no-repeat;
+}
+@media (hover:hover) {
+  .immersive-home .work-grid .project-card .card-art.wellnut img { opacity:0; }
+  .immersive-home .work-grid .project-card:is(:hover,:focus-visible) .card-art.wellnut img { opacity:1; }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .immersive-home .work-grid .project-card .card-art.wellnut img {
+    transform:translateY(6%) scale(1.1);
+    transition:opacity .42s ease,transform .65s cubic-bezier(.22,.72,.28,1);
+  }
+  .immersive-home .work-grid .project-card:is(:hover,:focus-visible) .card-art.wellnut img { transform:none; }
+}
+/* Let touch visitors see both views without adding a tap before navigation. */
+@supports (animation-timeline:view()) {
+  @media (hover:none) and (prefers-reduced-motion:no-preference) {
+    .immersive-home .work-grid .project-card:not(:focus-visible) .card-art.wellnut img {
+      animation:wellnut-arrival linear both;
+      animation-timeline:view();
+      animation-range:cover 22% cover 48%;
+    }
+  }
+}
+@keyframes wellnut-arrival { from {opacity:0} to {opacity:1} }
 .immersive-home .work-grid .card-copy{padding:13px 2px 0}
 .immersive-home .work-grid .card-copy .eyebrow{display:block}
 .immersive-home .work-grid .card-copy .eyebrow::before{content:"";display:inline-block;width:15px;height:2px;margin-right:8px;vertical-align:middle;background:var(--cover-accent);border-radius:2px}
